@@ -78,11 +78,11 @@ export default function FlowItem({ flow, onLoadFlow, onDeleteFlow, onRefresh, is
   };
 
   const handleDeleteFlow = async () => {
-    if (window.confirm(`Are you sure you want to delete "${flow.name}"?`)) {
+    if (window.confirm(`确定要删除 "${flow.name}" 吗？`)) {
       try {
         await onDeleteFlow(flow);
       } catch (error) {
-        console.error('Failed to delete flow:', error);
+      console.error('删除流程失败:', error);
       }
     }
   };
@@ -142,7 +142,7 @@ export default function FlowItem({ flow, onLoadFlow, onDeleteFlow, onRefresh, is
             {hasActiveConnection && (
               <div className="flex items-center gap-1 flex-shrink-0">
                 <Zap className="h-3 w-3 text-yellow-500 animate-pulse" />
-                <span className="text-xs text-yellow-500 font-medium">Running</span>
+                <span className="text-xs text-yellow-500 font-medium">运行中</span>
               </div>
             )}
           </div>
@@ -174,7 +174,7 @@ export default function FlowItem({ flow, onLoadFlow, onDeleteFlow, onRefresh, is
             size="icon"
             onClick={handleMenuClick}
             className="h-6 w-6 text-muted-foreground hover-item opacity-0 group-hover:opacity-100 transition-opacity rounded"
-            title="More options"
+            title="更多选项"
           >
             <MoreHorizontal size={14} />
           </Button>

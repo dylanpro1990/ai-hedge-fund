@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { zh } from "@/lib/zh";
 import { LucideIcon, Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -47,7 +48,7 @@ export default function ComponentItem({
       <div className="flex-shrink-0">
         <Icon size={16} className={isActive ? "text-primary" : "text-muted-foreground"} />
       </div>
-      <span className="truncate">{label}</span>
+      <span className="truncate">{zh(label)}</span>
       
       {/* Add button using shadcn Button */}
       <div className="ml-auto opacity-0 group-hover:opacity-100">
@@ -56,7 +57,7 @@ export default function ComponentItem({
           size="icon"
           className="h-5 w-5 hover-bg hover:text-primary text-muted-foreground flex items-center justify-center"
           onClick={handlePlusClick}
-          aria-label="Add"
+          aria-label="添加"
         >
           <Plus size={14} />
         </Button>

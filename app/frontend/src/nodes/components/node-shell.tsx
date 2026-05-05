@@ -1,5 +1,6 @@
 import { Card, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { zh } from '@/lib/zh';
 import { Handle, Position } from '@xyflow/react';
 import { ReactNode } from 'react';
 
@@ -66,12 +67,12 @@ export function NodeShell({
               {icon}
             </div>
             <div className="text-title font-semibold text-primary">
-              {name || "Custom Component"}
+              {zh(name) || "自定义组件"}
             </div>
           </CardHeader>
           {description && (
             <div className="px-3 py-2 text-subtitle text-primary text-left">
-              {description}
+              {zh(description)}
             </div>
           )}
           {children}

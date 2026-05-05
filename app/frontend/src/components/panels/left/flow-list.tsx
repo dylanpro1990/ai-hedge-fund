@@ -4,6 +4,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { useTabsContext } from '@/contexts/tabs-context';
 import { Flow } from '@/types/flow';
 import { FolderOpen } from 'lucide-react';
+import { zh } from '@/lib/zh';
 
 interface FlowListProps {
   flows: Flow[];
@@ -56,12 +57,12 @@ export function FlowList({
       <SearchBox 
         value={searchQuery} 
         onChange={onSearchChange}
-        placeholder="Search flows..."
+        placeholder="搜索流程..."
       />
       
       {isLoading ? (
         <div className="flex items-center justify-center py-8">
-          <div className="text-muted-foreground text-sm">Loading flows...</div>
+          <div className="text-muted-foreground text-sm">{zh('Loading flows...')}</div>
         </div>
       ) : (
         <Accordion 
@@ -73,7 +74,7 @@ export function FlowList({
           {recentFlows.length > 0 && (
             <FlowItemGroup
               key="recent-flows"
-              title="Recent Flows"
+              title={zh('Recent Flows')}
               flows={recentFlows}
               onLoadFlow={onLoadFlow}
               onDeleteFlow={onDeleteFlow}
@@ -85,7 +86,7 @@ export function FlowList({
           {templateFlows.length > 0 && (
             <FlowItemGroup
               key="templates"
-              title="Templates"
+              title={zh('Templates')}
               flows={templateFlows}
               onLoadFlow={onLoadFlow}
               onDeleteFlow={onDeleteFlow}
@@ -101,11 +102,11 @@ export function FlowList({
           {flows.length === 0 ? (
             <div className="space-y-2">
               <FolderOpen size={32} className="mx-auto text-muted-foreground" />
-              <div>No flows saved yet</div>
-              <div className="text-xs">Create your first flow to get started</div>
+              <div>{zh('No flows saved yet')}</div>
+              <div className="text-xs">{zh('Create your first flow to get started')}</div>
             </div>
           ) : (
-            'No flows match your search'
+            zh('No flows match your search')
           )}
         </div>
       )}

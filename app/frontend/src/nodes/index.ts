@@ -18,7 +18,7 @@ export const initialNodes: AppNode[] = [
     position: { x: 0, y: 0 },
     data: {
       name: 'Stock Analyzer',
-      description: 'Stock Analyzer',
+      description: '输入单只或多只股票代码，并连接到分析师节点生成分析。',
       status: 'Idle',
     },
   },
@@ -28,7 +28,7 @@ export const initialNodes: AppNode[] = [
     position: { x: 300, y: 25 },
     data: {
       name: 'Valuation Analyst',
-      description: 'Company Valuation Specialist',
+      description: '计算内在价值，生成估值交易信号。',
       status: 'Idle',
     },
   },
@@ -38,7 +38,7 @@ export const initialNodes: AppNode[] = [
     position: { x: 600, y: 75 },
     data: {
       name: 'Portfolio Manager',
-      description: 'Portfolio Manager',
+      description: '汇总所有信号，拍板最终交易决策。',
       status: 'Idle',
     },
   },

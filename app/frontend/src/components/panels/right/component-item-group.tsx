@@ -2,6 +2,7 @@ import ComponentItem from '@/components/panels/right/component-item';
 import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useFlowContext } from '@/contexts/flow-context';
 import { ComponentGroup } from '@/data/sidebar-components';
+import { zh } from '@/lib/zh';
 
 interface ComponentItemGroupProps {
   group: ComponentGroup;
@@ -28,7 +29,7 @@ export function ComponentItemGroup({
       <AccordionTrigger className="px-4 py-2 text-sm hover-bg hover:no-underline">
         <div className="flex items-center gap-2">
           <Icon size={16} className={iconColor} />
-          <span className="capitalize">{name}</span>
+          <span>{zh(name)}</span>
         </div>
       </AccordionTrigger>
       <AccordionContent className="px-4">

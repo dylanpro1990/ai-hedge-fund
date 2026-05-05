@@ -11,6 +11,7 @@ import { getDefaultModel, getModels, LanguageModel } from '@/data/models';
 import { useNodeState } from '@/hooks/use-node-state';
 import { useOutputNodeConnection } from '@/hooks/use-output-node-connection';
 import { cn } from '@/lib/utils';
+import { zh, zhStatus } from '@/lib/zh';
 import { type PortfolioManagerNode } from '../types';
 import { getStatusColor } from '../utils';
 import { InvestmentReportDialog } from './investment-report-dialog';
@@ -109,7 +110,7 @@ export function PortfolioManagerNode({
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
                 <div className="text-subtitle text-primary flex items-center gap-1">
-                  Status
+                  {zh('Status')}
                 </div>
 
                 <div
@@ -119,7 +120,7 @@ export function PortfolioManagerNode({
                   )}
                 >
                   <span className="capitalize">
-                    {status.toLowerCase().replace(/_/g, ' ')}
+                    {zhStatus(status)}
                   </span>
                 </div>
               </div>
@@ -129,19 +130,19 @@ export function PortfolioManagerNode({
                     size="sm"
                     onClick={() => setIsDialogOpen(true)}
                   >
-                    View Investment Report
+                    {zh('View Investment Report')}
                   </Button>
                 )}
               </div>
               <div className="flex flex-col gap-2">
                 <div className="text-subtitle text-primary flex items-center gap-1">
-                  Model
+                  {zh('Model')}
                 </div>
                 <ModelSelector
                   models={availableModels}
                   value={selectedModel?.model_name || ''}
                   onChange={handleModelChange}
-                  placeholder="Auto"
+                  placeholder={zh('Auto')}
                 />
               </div>
             </div>

@@ -13,7 +13,6 @@ export function TabContent({ className }: TabContentProps) {
 
   const activeTab = tabs.find(tab => tab.id === activeTabId);
 
-  // Restore content for tabs that don't have it (from localStorage restoration)
   useEffect(() => {
     if (activeTab && !activeTab.content) {
       try {
@@ -23,8 +22,7 @@ export function TabContent({ className }: TabContentProps) {
           flow: activeTab.flow,
           metadata: activeTab.metadata,
         });
-        
-        // Update the tab with restored content
+
         openTab({
           id: activeTab.id,
           type: restoredTab.type,
@@ -34,7 +32,7 @@ export function TabContent({ className }: TabContentProps) {
           metadata: restoredTab.metadata,
         });
       } catch (error) {
-        console.error('Failed to restore tab content:', error);
+        console.error('恢复标签页内容失败:', error);
       }
     }
   }, [activeTab, openTab]);
@@ -48,21 +46,20 @@ export function TabContent({ className }: TabContentProps) {
         <div className="text-center space-y-4">
           <FolderOpen size={48} className="mx-auto text-muted-foreground/50" />
           <div>
-            <div className="text-xl font-medium mb-2">Welcome to the AI Hedge Fund</div>
+            <div className="text-xl font-medium mb-2">欢迎使用 AI Hedge Fund</div>
             <div className="text-sm max-w-md">
-              Create a flow from the left sidebar (⌘B) to open it in a tab, or open settings (⌘,) to configure your preferences.
+              从左侧边栏创建流程并在标签页中打开，或进入设置配置 API 密钥和模型偏好。
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground/70">
             <FileText size={14} />
-            <span>Flows now open in tabs</span>
+            <span>流程会以标签页方式打开</span>
           </div>
         </div>
       </div>
     );
   }
 
-  // Show loading state if content is being restored
   if (!activeTab.content) {
     return (
       <div className={cn(
@@ -70,7 +67,7 @@ export function TabContent({ className }: TabContentProps) {
         className
       )}>
         <div className="text-center">
-          <div className="text-lg font-medium mb-2">Loading {activeTab.title}...</div>
+          <div className="text-lg font-medium mb-2">正在加载 {activeTab.title}...</div>
         </div>
       </div>
     );
@@ -81,4 +78,4 @@ export function TabContent({ className }: TabContentProps) {
       {activeTab.content}
     </div>
   );
-} 
+}

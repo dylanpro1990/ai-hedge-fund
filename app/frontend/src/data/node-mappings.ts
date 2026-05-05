@@ -48,8 +48,8 @@ const baseNodeTypeDefinitions: Record<string, NodeTypeDefinition> = {
       position,
       data: {
         name: "Portfolio Input",
-        description: "Enter your portfolio including tickers, shares, and prices. Connect this node to Analysts to generate insights.",
-        status: "Idle",
+        description: "输入你的投资组合，包括股票代码、股数和买入价格。连接到分析师节点后生成分析。",
+        status: "空闲",
       },
     }),
   },
@@ -60,8 +60,8 @@ const baseNodeTypeDefinitions: Record<string, NodeTypeDefinition> = {
       position,
       data: {
         name: "Portfolio Manager",
-        description: "Generates investment decisions based on input from Analysts.",
-        status: "Idle",
+        description: "汇总所有信号，拍板最终交易决策。",
+        status: "空闲",
       },
     }),
   },
@@ -72,8 +72,8 @@ const baseNodeTypeDefinitions: Record<string, NodeTypeDefinition> = {
       position,
       data: {
         name: "Stock Input",
-        description: "Enter individual stocks and connect this node to Analysts to generate insights.",
-        status: "Idle",
+        description: "输入单只或多只股票代码，并连接到分析师节点生成分析。",
+        status: "空闲",
       },
     }),
   },
@@ -99,7 +99,7 @@ const getNodeTypeDefinitions = async (): Promise<Record<string, NodeTypeDefiniti
         data: {
           name: agent.display_name,
           description: agent.investing_style || "",
-          status: "Idle",
+          status: "空闲",
         },
       }),
     };

@@ -27,6 +27,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { extractBaseAgentKey } from '@/data/node-mappings';
+import { zh } from '@/lib/zh';
 import { createAgentDisplayNames } from '@/utils/text-utils';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -77,7 +78,7 @@ export function InvestmentReportDialog({
 
     return (
       <Badge variant={variant as any}>
-        {signal}
+        {zh(signal)}
       </Badge>
     );
   };
@@ -111,28 +112,28 @@ export function InvestmentReportDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold">Investment Report</DialogTitle>
+          <DialogTitle className="text-xl font-bold">{zh('Investment Report')}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-8 my-4">
           {/* Summary Section */}
           <section>
-            <h2 className="text-lg font-semibold mb-4">Summary</h2>
+            <h2 className="text-lg font-semibold mb-4">{zh('Summary')}</h2>
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription>
-                  Recommended trading actions based on analyst signals
+                  {zh('Recommended trading actions based on analyst signals')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Ticker</TableHead>
-                      <TableHead>Price</TableHead>
-                      <TableHead>Action</TableHead>
-                      <TableHead>Quantity</TableHead>
-                      <TableHead>Confidence</TableHead>
+                      <TableHead>{zh('Ticker')}</TableHead>
+                      <TableHead>{zh('Price')}</TableHead>
+                      <TableHead>{zh('Action')}</TableHead>
+                      <TableHead>{zh('Quantity')}</TableHead>
+                      <TableHead>{zh('Confidence')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -146,7 +147,7 @@ export function InvestmentReportDialog({
                           <TableCell>
                             <div className="flex items-center gap-2">
                               {getActionIcon(decision.action as ActionType)}
-                              <span className="capitalize">{decision.action}</span>
+                              <span>{zh(decision.action?.toUpperCase())}</span>
                             </div>
                           </TableCell>
                           <TableCell>{decision.quantity}</TableCell>
@@ -161,7 +162,7 @@ export function InvestmentReportDialog({
           </section>
           {/* Analyst Signals Section */}
           <section>
-            <h2 className="text-lg font-semibold mb-4">Analyst Signals</h2>
+            <h2 className="text-lg font-semibold mb-4">{zh('Analyst Signals')}</h2>
             <Accordion type="multiple" className="w-full">
               {tickers.map(ticker => (
                 <AccordionItem key={ticker} value={ticker}>
@@ -171,7 +172,7 @@ export function InvestmentReportDialog({
                       <div className="flex items-center gap-1">
                         {getActionIcon(outputNodeData.decisions[ticker].action as ActionType)}
                         <span className="text-sm font-normal text-muted-foreground">
-                          {outputNodeData.decisions[ticker].action} {outputNodeData.decisions[ticker].quantity} shares
+                          {zh(outputNodeData.decisions[ticker].action?.toUpperCase())} {outputNodeData.decisions[ticker].quantity} {zh('Shares')}
                         </span>
                       </div>
                     </div>
@@ -189,7 +190,7 @@ export function InvestmentReportDialog({
                               <CardHeader className="bg-muted/50 pb-3">
                                 <div className="flex items-center justify-between">
                                   <CardTitle className="text-base">
-                                    {agentDisplayNames.get(agent) || agent}
+                                    {zh(agentDisplayNames.get(agent) || agent)}
                                   </CardTitle>
                                   <div className="flex items-center gap-2">
                                     {getSignalBadge(signal.signal)}

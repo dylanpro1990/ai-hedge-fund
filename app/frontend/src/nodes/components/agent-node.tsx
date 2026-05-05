@@ -10,6 +10,7 @@ import { useNodeContext } from '@/contexts/node-context';
 import { getModels, LanguageModel } from '@/data/models';
 import { useNodeState } from '@/hooks/use-node-state';
 import { cn } from '@/lib/utils';
+import { zh, zhStatus } from '@/lib/zh';
 import { type AgentNode } from '../types';
 import { getStatusColor } from '../utils';
 import { AgentOutputDialog } from './agent-output-dialog';
@@ -88,44 +89,44 @@ export function AgentNode({
         <div className="border-t border-border p-3">
           <div className="flex flex-col gap-2">
             <div className="text-subtitle text-primary flex items-center gap-1">
-              Status
+              {zh('Status')}
             </div>
 
             <div className={cn(
               "text-foreground text-xs rounded p-2 border border-status",
               isInProgress ? "gradient-animation" : getStatusColor(status)
             )}>
-              <span className="capitalize">{status.toLowerCase().replace(/_/g, ' ')}</span>
+              <span>{zhStatus(status)}</span>
             </div>
             
             {nodeData.message && (
               <div className="text-foreground text-subtitle">
-                {nodeData.message !== "Done" && nodeData.message}
+                {nodeData.message !== "Done" && zh(nodeData.message)}
                 {nodeData.ticker && <span className="ml-1">({nodeData.ticker})</span>}
               </div>
             )}
             <Accordion type="single" collapsible>
               <AccordionItem value="advanced" className="border-none">
                 <AccordionTrigger className="!text-subtitle text-primary">
-                  Advanced
+                  {zh('Advanced')}
                 </AccordionTrigger>
                 <AccordionContent className="pt-2">
                   <div className="flex flex-col gap-2">
                     <div className="text-subtitle text-primary flex items-center gap-1">
-                      Model
+                      {zh('Model')}
                     </div>
                     <ModelSelector
                       models={availableModels}
                       value={selectedModel?.model_name || ""}
                       onChange={handleModelChange}
-                      placeholder="Auto"
+                      placeholder={zh('Auto')}
                     />
                     {selectedModel && (
                       <button
                         onClick={handleUseGlobalModel}
                         className="text-subtitle text-primary hover:text-foreground transition-colors text-left"
                       >
-                        Reset to Auto
+                        {zh('Reset to Auto')}
                       </button>
                     )}
                   </div>
@@ -137,7 +138,7 @@ export function AgentNode({
         <AgentOutputDialog
           isOpen={isDialogOpen}
           onOpenChange={setIsDialogOpen}
-          name={data.name || "Agent"}
+          name={zh(data.name) || "分析师"}
           nodeId={id}
           flowId={currentFlowId?.toString() || null}
         />
